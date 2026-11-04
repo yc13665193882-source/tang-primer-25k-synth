@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "software": "MATLAB",
+  "matlab_version": "25.1.0.2943329 (R2025a)",
+  "matlab_release": "2025a",
+  "source_type": "user_supplied_fpga_board_app_wav",
+  "capture_point": "FPGA recording FIR /3 -> ESP -> App WAV, pre-DAC",
+  "wav_path": "board_wav_original.wav",
+  "wav_sha256": "df6d06b4684c068eb33ddf36b1e48de3aca039e44aa0a4585d64742b4fa1ecf8",
+  "script_sha256": "b18978825729746eccff25354224481822ba33229c693bacc931932d2732bd2a",
+  "wav_rate_hz": 16000,
+  "sample_rate_basis": "WAV header; no independent clock measurement",
+  "samples": 95995,
+  "duration_s": 5.9996875,
+  "sample_width_bits": 16,
+  "channels": 1,
+  "native_fft_bin_hz": 0.16667534767435804,
+  "window": "periodic Hann",
+  "zero_padding": false,
+  "peak_search_half_width_hz": 3,
+  "local_background_offsets_hz": [
+    5,
+    9
+  ],
+  "minimum_local_contrast_reference_db": 12,
+  "checks": {
+    "complete_pcm_payload": true,
+    "all_256_targets_detected_hann": true,
+    "all_peaks_use_distinct_bins": true,
+    "all_256_targets_detected_blackmanharris": true,
+    "all_intervals_have_256_targets": true,
+    "no_signed16_rail_samples": true
+  },
+  "hann": {
+    "local_peaks_found": 256,
+    "detected_target_peaks": 256,
+    "distinct_peak_bins": 256,
+    "detected_per_voice": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "max_abs_frequency_error_hz": 0.08333767383737722,
+    "minimum_local_contrast_db": 88.12221724397182
+  },
+  "blackmanharris": {
+    "local_peaks_found": 256,
+    "detected_target_peaks": 256,
+    "distinct_peak_bins": 256,
+    "detected_per_voice": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "max_abs_frequency_error_hz": 0.08333767383737722,
+    "minimum_local_contrast_db": 87.43637760076442
+  },
+  "time_intervals": [
+    {
+      "start_s": 0,
+      "end_s": 1,
+      "samples": 16000,
+      "rms_lsb": 24.774663216681674,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0
+    },
+    {
+      "start_s": 1,
+      "end_s": 2,
+      "samples": 16000,
+      "rms_lsb": 24.771948601190015,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0
+    },
+    {
+      "start_s": 2,
+      "end_s": 3,
+      "samples": 16000,
+      "rms_lsb": 24.77236994112594,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0
+    },
+    {
+      "start_s": 3,
+      "end_s": 4,
+      "samples": 16000,
+      "rms_lsb": 24.771158884880617,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0
+    },
+    {
+      "start_s": 4,
+      "end_s": 5,
+      "samples": 16000,
+      "rms_lsb": 24.771988969398482,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0
+    },
+    {
+      "start_s": 5,
+      "end_s": 5.9996875,
+      "samples": 15995,
+      "rms_lsb": 24.77579236805218,
+      "detected_target_peaks": 256,
+      "max_abs_frequency_error_hz": 0.500156298843649
+    }
+  ],
+  "signed16_rail_samples": 0,
+  "sample_min": -151,
+  "sample_max": 108,
+  "python_crosscheck": {
+    "performed": true,
+    "max_frequency_difference_hz": 9.094947017729282e-13,
+    "max_amplitude_difference_lsb": 1.3322676295501878e-15
+  },
+  "interpretation": "Local spectral contrast is not SNR; PCM WAV does not encode transport gap counters.",
+  "packaging_note": "Historical MATLAB result; wav_path changed to the sibling public artifact. Numeric results unchanged."
+}

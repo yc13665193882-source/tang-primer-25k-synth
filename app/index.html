@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafafa">
+<title>Tang · 乐器控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到控制面板</a>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+  <symbol id="music-note" viewBox="0 0 80 80"><path d="M28 22L58 15V48C58 54 49 59 43 56C37 53 40 46 47 43C50 42 53 42 54 43V27L32 32V56C32 62 23 67 17 64C11 61 14 54 21 51C24 50 27 50 28 51Z M32 26L54 21V23L32 28Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+  <symbol id="nav-score" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="nav-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="nav-settings" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M2.5 8h5M9.5 16h5M16.5 10h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="bar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><use href="#music-note"/></svg></span>
+    <div><span class="eyebrow">TANG INSTRUMENT</span><h1>乐器控制台</h1></div>
+    <span class="proto" id="protoName">C-COMM/1</span>
+  </div>
+  <div class="conn">
+    <span id="linkDot" class="dot off" title="链路状态"></span>
+    <span id="linkText" class="muted">未连接</span>
+    <button id="btnConnect" class="primary">连接乐器</button>
+  </div>
+</header>
+<dialog id="connectionGuide" class="connection-dialog" aria-labelledby="connectionTitle">
+  <div class="preset-heading"><h2 id="connectionTitle">连接乐器</h2><button id="btnConnectionClose" aria-label="关闭连接引导">关闭</button></div>
+  <p id="connectionStage" class="connection-stage" role="status">尚未连接</p>
+  <p id="connectionMsg" class="note" role="status">录音可选ESP热点直连；联网使用可选局域网。</p>
+  <div class="connection-choice connection-ap">
+    <button id="btnApConnect" class="primary">ESP热点直连 · 录音</button>
+    <p class="note">手机Wi-Fi先连接 <strong>FPGA-Instrument</strong>，密码 <code>instrument1234</code>，再点上方按钮。连接后进入“录音”页。</p>
+    <button id="btnOpenWifiSettings" class="hidden">打开手机Wi-Fi设置</button>
+  </div>
+  <div id="connectionBleChoice" class="connection-choice"><button id="btnBleConnect" class="hidden">蓝牙控制</button><p class="note">控制音色、上传曲谱。蓝牙单独使用：让所有手机断开乐器热点和 Wi-Fi 控制连接，约 5 秒后恢复蓝牙。音频录音使用 Wi-Fi。</p></div>
+  <div class="connection-choice"><button id="btnWifiConnect">局域网连接</button><p class="note">手机与乐器处于同一网络，可同时在线选曲和录音。首次使用请点“设置乐器Wi-Fi”。</p></div>
+  <div class="row"><button id="btnOpenLanSetup">设置乐器Wi-Fi</button><button id="btnConnectionResync">重新同步FPGA</button><button id="btnConnectionDisconnect">断开连接</button></div>
+</dialog>
+
+<div id="srcBanner" class="banner hidden"></div>
+
+<nav class="tabs" id="tabs" aria-label="主要页面">
+  <button data-tab="status" class="active"><svg class="nav-icon" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><use href="#music-note"/></svg><span>演奏</span></button><button data-tab="score"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#nav-score"/></svg><span>练习</span></button><button data-tab="record"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#nav-record"/></svg><span>录音</span></button><button data-tab="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#nav-settings"/></svg><span>设置</span></button>
+</nav>
+<main id="main">
+<section id="tab-status" class="tab active">
+  <div class="section-heading home-heading"><div><h2>演奏</h2></div><span id="statusUpdated" class="status-stamp">等待设备</span></div>
+  <div class="music-cover">
+    <div class="cover-copy"><span class="cover-kicker">A MOMENT. A MELODY.</span><h3>让灵感，即刻成声。</h3><p>选一种声音，弹下第一个音。</p></div>
+    <svg class="cover-score" viewBox="0 0 360 260" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 78H360M0 106H360M0 134H360M0 162H360M0 190H360"/></g><g transform="translate(70 15) rotate(-10 120 120)"><svg width="235" height="235" viewBox="0 0 80 80"><use href="#music-note"/></svg></g><circle cx="308" cy="220" r="2.5" fill="currentColor"/></svg>
+  </div>
+  <div class="home-controls"><div><div class="home-gain-label"><label for="homeGain">主音量</label><output id="homeGainValue" for="homeGain">未同步</output></div><input id="homeGain" type="range" min="0" max="100" step="1" value="100" disabled aria-describedby="homeGainState"><p id="homeGainState" class="note">连接后读取设备音量。</p></div><button id="btnHomeRecord">去录音</button></div>
+  <div class="card preset-section">
+    <div class="preset-heading"><div><h3>音色</h3></div><span id="presetBadge" class="state-badge">未同步</span></div>
+    <div id="presetCards" class="preset-grid" aria-label="演奏音色预设"></div>
+    <div class="preset-footer"><p id="presetStatus" class="note" role="status">连接支持预设的设备后，读取实际音色。</p><button id="btnPresetRefresh">刷新音色</button></div>
+    <p class="note preset-help">切换后，新按下的键使用新音色，正在持续的音保持。</p>
+  </div>
+
+  <div class="card key-hold-section">
+    <div class="preset-heading"><h3>按键保持</h3><span id="keyHoldBadge" class="state-badge">未同步</span></div>
+    <p class="note">开启后，点一下琴键保持，再点一下释放。关闭时释放全部保持音；进入挑战会自动关闭。</p>
+    <div class="row"><button id="btnKeyHold" disabled aria-pressed="false">开启保持</button><button id="btnKeyHoldRefresh" disabled>读取状态</button></div>
+    <p id="keyHoldState" class="note" role="status">连接后读取设备保持状态。</p>
+  </div>
+  <div class="card performance-summary"><div class="preset-heading"><h3>当前演奏</h3><button id="btnStatus" class="primary">刷新状态</button></div>
+    <dl class="kv"><dt>FPGA 通信</dt><dd id="stLocal">未查询</dd><dt>活跃声部</dt><dd id="stVoices">未查询</dd><dt>主音量目标</dt><dd id="stMasterGain">未查询</dd><dt>旋钮当前控制</dt><dd id="stPanelField">未查询</dd></dl>
+    <p class="note">八键选音，压力片控制音量。旋钮当前作用以设备回读为准。</p>
+  </div>
+</section>
+<section id="tab-score" class="tab"><div class="section-heading"><div><h2>练习</h2><p class="note">手机看谱，LED 屏提示按键时机。</p></div></div>
+  <div class="card online-entry"><h3>在线找谱</h3>
+    <p class="note">自由浏览曲谱网站，下载后选择声部和片段。先在手机检查，再装载到乐器。</p>
+    <div class="row"><button id="btnScoreBrowser" class="primary">浏览曲谱网站</button><button id="btnOpenScoreImport">文件 / 链接导入</button></div>
+    <p id="scoreBrowserState" class="note" role="status">需要互联网连接；录音时先完成录音再浏览。</p>
+  </div>
+  <details class="settings-group" id="onlineWorkspace"><summary>原谱与练习适配</summary>
+  <div class="card">
+    <h2>原谱与练习适配</h2>
+    <p id="onlineCompatibility" class="compatibility-status" role="status">等待导入曲谱</p>
+    <p class="note">Android 可用移动网络下载，再经蓝牙上传。连接无互联网的 ESP 热点时，请先下载并缓存。网页下载受来源跨域规则限制，可改用本地文件。</p>
+    <label>HTTPS 文件地址 <input id="onlineUrl" type="url" placeholder="https://…/score.mid"></label>
+    <div class="row">
+      <button id="btnOnlineExample">填入公开示例</button><button id="btnOnlineFetch">下载曲谱</button>
+      <label class="file">本地 MIDI / MusicXML / MXL / FSC1<input id="onlineFile" type="file" accept=".mid,.midi,.xml,.musicxml,.mxl,.fsc"></label>
+      <button id="btnOnlineRestore">读取上次缓存</button>
+      <button id="btnSourceRestore">恢复上次原谱</button>
+    </div>
+    <label>来源与许可 <input id="onlineLicense" type="text" placeholder="填写来源与使用许可；未知则保留未知"></label>
+    <div class="row">
+      <label>声部 / 轨道 <select id="onlineTrack"><option value="0">先获取文件</option></select></label>
+      <label>起始拍 <input id="onlineStart" type="number" min="0" value="0" step="0.25"></label>
+      <label>结束拍 <input id="onlineEnd" type="number" min="0.25" value="8" step="0.25"></label>
+      <label>移调半音 <input id="onlineTranspose" type="number" min="-48" max="48" value="0"></label>
+    </div>
+    <p class="note">拍以四分音符计，从0开始。MusicXML 按书写顺序提取，不展开反复。导入为音符指引，不导入乐器音色或效果；片段边缘的音符会裁到边界，预览会列出数量。八键覆盖按“设置 → 琴键音高”的配置检查，实物以回读为准。</p>
+    <div class="row"><button id="btnOnlinePreview">预览并检查</button><button id="btnOnlineApply" disabled>确认导入本地编辑区</button><button id="btnOnlineEvidence" disabled>导出来源记录</button></div>
+    <pre id="onlineInfo" class="out" role="status">获取后先预览；确认导入不自动上传或修改键位。</pre>
+    <div id="sourceReader" class="source-reader hidden">
+      <div class="row"><strong>原谱阅读</strong><button id="btnSourcePrevious">上一段</button><button id="btnSourceNext">下一段</button><button id="btnSourceExport">保存原文件</button></div>
+      <p id="sourceReadState" class="note" role="status"></p><div id="sourceNotation" class="score-notation" aria-label="原谱阅读区"></div>
+    </div>
+  </div>
+  </details>
+  <div class="card library-card" id="libraryBrowser">
+    <div class="preset-heading"><h3>曲库</h3><span id="libraryCount" class="muted"></span><button id="btnLibraryBrowse" class="hidden">更换曲目</button></div>
+    <div class="library-search"><label class="sr" for="librarySearch">搜索曲名或作曲者</label><input id="librarySearch" type="search" placeholder="搜索曲名或作曲者" autocomplete="off"><label class="sr" for="libraryFilter">曲目筛选</label><select id="libraryFilter"><option value="all">全部曲目</option><option value="practice">八键练习</option><option value="saved">离线可用</option></select></div>
+    <p class="note library-hint">在线曲谱下载后可离线阅读。原谱与八键练习版本分别标注。</p>
+    <div id="libraryList" class="library-grid" aria-label="曲目列表"></div>
+    <p id="libraryEmpty" class="note hidden">没有匹配的曲目，换个关键词试试。</p>
+  </div>
+  <div id="scoreReader" class="card score-reader hidden">
+    <div class="preset-heading"><div><p id="readerAuthor" class="muted"></p><h3 id="readerTitle"></h3></div><button id="btnLibraryClose" aria-label="关闭曲谱阅读">关闭</button></div>
+    <p id="readerEdition" class="reader-edition"></p>
+    <div class="reader-toolbar"><button id="btnReaderSmaller" aria-label="缩小乐谱">缩小</button><span id="readerZoom">75%</span><button id="btnReaderLarger" aria-label="放大乐谱">放大</button><button id="btnLibraryFetch">下载 / 更新</button></div>
+    <p id="readerState" class="note" role="status"></p><p id="readerCache" class="note"></p>
+    <div id="scoreNotation" class="score-notation" role="region" tabindex="0" aria-label="乐谱阅读区"></div>
+    <div class="row"><button id="btnLibraryPrepare" class="primary" disabled>一键准备练习</button></div>
+    <p id="libraryPrepared" class="note" role="status">选曲后点“一键准备练习”，自动核对键位、上传并选用；完成后再开始。</p>
+    <p id="readerRequiredKeys" class="note"></p>
+    <details class="reader-details"><summary>来源与离线文件</summary><dl class="kv"><dt>原曲标题</dt><dd id="readerOriginalTitle"></dd><dt>来源</dt><dd id="readerSource"></dd><dt>许可</dt><dd id="readerLicense"></dd></dl><p id="readerSourceUrl" class="source-url"></p><button id="btnLibraryRemove" disabled>移除此曲离线副本</button></details>
+  </div>
+  <div class="card">
+    <h3>选择曲谱与开始</h3>
+    <div class="row">
+      <label for="guideSelection">曲谱</label>
+      <select id="guideSelection"><option value="0">内置曲 1</option><option value="1">内置曲 2</option><option value="2">已上传曲谱</option></select>
+      <button id="btnScoreSelect">选用并回到起点</button>
+    </div>
+    <div class="row">
+      <button id="btnScorePlay" class="primary">开始 / 继续</button>
+      <button id="btnScorePause">暂停</button>
+      <button id="btnScoreStop">停止并回到起点</button>
+    </div>
+    <p id="scoreAvailability" class="feature-note pending" role="status">本地编辑可用；设备支持情况尚未查询。</p>
+    <p id="scoreGuideInfo" class="feature-note" role="status">演奏指引：尚未读取设备状态。</p>
+    <p class="note">挑战时请先停止再切曲或上传。开始前预检并倒数两拍；暂停后点“开始 / 继续”恢复。旧固件保留演奏指引。</p>
+  </div>
+  <div class="card challenge-card">
+    <div class="preset-heading"><div><h3>本局成绩</h3></div><span id="challengePhase" class="state-badge">等待设备</span></div>
+    <p id="challengeSync" class="note" role="status">连接后查询挑战能力。</p>
+    <div class="challenge-layout">
+      <div class="challenge-results"><strong id="challengeScore" class="challenge-score">—</strong><p id="challengeGrade" class="challenge-grade">等待本局</p><dl class="kv"><dt>连击 / 最高</dt><dd id="challengeCombo">—</dd><dt>准确 / 良好</dt><dd id="challengeHits">—</dd><dt>漏按 / 错键</dt><dd id="challengeMisses">—</dd><dt>已判 / 总音数</dt><dd id="challengeProgress">—</dd><dt>本局记录</dt><dd id="challengeSession">—</dd></dl><p id="challengeDensity" class="note hidden">密集音符：同一位置可能合并显示多个音头，各音仍独立判分。</p><p id="challengeLock" class="note">开始后锁定键位、曲谱、速度与去抖；预设和音量仍可调节。</p></div>
+    </div>
+    <p class="note">成绩与判定来自 FPGA。音符提示请看 LED 屏；手机按周期更新统计，不作为按键时机提示。断开手机不会中断本地挑战。</p>
+  </div>
+<details class="settings-group" id="scoreTools"><summary>练习事件编辑与上传</summary>
+  <div class="card">
+    <h2>曲谱</h2>
+    <p class="note">在本地编辑音符、导入或导出曲谱文件。设备支持曲谱功能后，可上传并启动演奏指引。</p>
+    <div class="row">
+      <label>名称 <input id="scoreName" type="text" value="C大调练习" maxlength="47"></label>
+      <label>速度 BPM <input id="scoreTempo" type="number" min="20" max="300" value="120"></label>
+      <label>每拍刻度 <input id="scoreTpb" type="number" min="24" max="960" value="480"></label>
+    </div>
+    <p class="note">每行一个事件：<code>拍偏移 音高 力度 持续拍数</code>，例如 <code>0 60 100 1</code>。</p>
+    <label for="scoreText" class="sr">曲谱音符事件，每行依次输入起始拍、MIDI音高、力度和持续拍数</label>
+    <textarea id="scoreText" rows="8" spellcheck="false">0 60 100 1
+1 62 100 1
+2 64 100 2
+0 72 90 1</textarea>
+    <div class="row">
+      <button id="btnScoreBuild">检查并生成曲谱</button>
+      <button id="btnScoreUpload" class="primary">上传练习到设备</button>
+      <button id="btnScoreSave">导出 .fsc</button>
+      <label class="file">导入 .fsc<input id="scoreFile" type="file" accept=".fsc,application/octet-stream"></label>
+      <button id="btnScoreAbort">取消未完成的上传</button>
+    </div>
+    <pre id="scoreInfo" class="out" role="status">一键准备会在设备确认后选用已上传曲谱。</pre>
+    <p class="note">指引不会自动出声。请看 LED 屏上的目标琴键并自行演奏。</p>
+  </div>
+</details></section>
+<section id="tab-record" class="tab">
+  <div class="section-heading"><div><h2>录音</h2><p class="note">通过 Wi-Fi 保存这段演奏。</p></div></div>
+  <div class="card">
+
+    <p id="recordAvailability" class="feature-note pending" role="status">连接后查询设备是否支持音频回传。</p>
+    <p class="note">停止后自动存入“我的录音”。</p>
+    <div class="row">
+      <button id="btnRecStart" class="primary">开始录音</button>
+      <button id="btnRecStop">停止</button>
+
+
+    </div>
+    <dl class="kv wide">
+      <dt>时长</dt><dd id="recDur">0.000 s</dd>
+      <dt>完整性</dt><dd id="recComplete">—</dd>
+    </dl>
+<details class="reader-details"><summary>录音详情与缓冲管理</summary><div id="recWarn" class="warn hidden"></div><dl class="kv"><dt>设备状态</dt><dd id="recState">—</dd><dt>已收采样</dt><dd id="recSamples">0</dd><dt>音频帧</dt><dd id="recFrames">0</dd><dt>缺口事件</dt><dd id="recGaps">0</dd><dt>补零采样</dt><dd id="recSilence">0</dd><dt>序号乱序</dt><dd id="recOops">0</dd><dt>重复/重放帧</dt><dd id="recDup">0 帧 / 0 采样</dd></dl><div class="row"><label>下一段录音名称 <input id="recPrefix" type="text" value="" spellcheck="false"></label><button id="btnRecDownload">导出最近录音</button><button id="btnRecReset">复位设备录音</button><button id="btnRecClear">清空缓冲</button></div>    <p class="note">丢包不会用“连续录音”掩盖：缺口按零补齐、单独计数，完整性列会明确显示
+      “不完整（N 处缺口）”。WAV 长度按<b>唯一采样下标</b>计算，重复/重放的音频帧不会把文件拉长；
+      停止（REC_CTRL STOP）会冲洗尾部不足 250 采样的末包。模拟数据源下载的文件名会带
+      <code>simulated_</code> 前缀。</p></details>
+    <canvas id="wave" width="900" height="120"></canvas>
+  </div>
+  <div class="card recordings-card">
+    <div class="section-heading"><div><h3>我的录音 <span id="recordingCount" class="muted">0 段</span></h3><p class="note">保存在当前手机。卸载 App 或清除数据前，请先导出需要保留的作品。</p></div><button id="btnRecordingsRefresh">刷新列表</button></div>
+    <p id="recordingLibraryState" class="note" role="status" aria-live="polite"></p>
+    <p id="recordingEmpty" class="note">还没有录音，连接乐器后录下第一段演奏。</p>
+    <div id="recordingTransport" class="recording-transport hidden"><div class="preset-heading"><strong id="recordingNowTitle">选择一段录音</strong><span id="recordingPlaybackState" class="muted">待播放</span></div><div class="row"><button id="btnPlaybackToggle" class="primary">播放</button><output id="recordingPlaybackTime">0:00 / 0:00</output></div><label class="sr" for="recordingSeek">播放进度</label><input id="recordingSeek" type="range" min="0" max="1" value="0" step="100" disabled aria-label="播放进度"></div>
+    <audio id="recordingPlayer" class="hidden" preload="none" aria-label="录音音频源"></audio>
+    <div id="recordingList" class="recording-list"></div>
+  </div>
+</section>
+<section id="tab-settings" class="tab"><div class="section-heading"><div><h2>设置</h2><p class="note">设备、琴键与高级选项。</p></div></div>
+  <div class="card factory-settings">
+    <h3>恢复出厂演奏设置</h3>
+    <p class="note">回到测量基准：正弦音色、效果关闭、弯音/颤音归零，恢复音量、亮度与八键默认音高。</p>
+    <button id="btnFactoryReset">恢复出厂设置</button>
+    <p id="factoryResetMsg" class="note" role="status" aria-live="polite">请先连接并读取设备状态。录音、已保存曲谱和 Wi-Fi 配置会保留。</p>
+    <details class="reader-details"><summary>恢复范围</summary><p class="note">恢复17项演奏参数及C大调八键，停止挑战与指引并选回内置曲1。板载P/S/G页面、显示模式、压力零点校准和诊断计数保留；需要完全上电初始状态时，请重新上电并下载FPGA程序。</p></details>
+  </div>
+  <details class="settings-group" id="deviceConnectionSettings"><summary>设备连接与状态</summary>
+  <div id="lanSetup" class="card">
+    <h3>联网与录音</h3>
+    <p class="note">手机保持连接可上网的 Wi-Fi。首次通过蓝牙为乐器配置同一 2.4 GHz 网络，再切换至局域网连接，即可在线选曲并接收录音。</p>
+    <div class="row"><label>Wi-Fi 名称 <input id="lanSsid" type="text" maxlength="32" autocomplete="off"></label><label>Wi-Fi 密码 <input id="lanPassword" type="password" maxlength="64" autocomplete="new-password"></label></div>
+    <div class="row"><button id="btnLanConfigure">通过蓝牙配置</button><button id="btnLanStatus">查找局域网地址</button><button id="btnLanConnect" class="primary" disabled>连接局域网</button></div>
+    <p id="lanState" class="note" role="status" aria-live="polite">先点顶部“连接乐器 → 蓝牙控制”，再配置或查找乐器。旧热点仍可用于离线演奏。</p>
+  </div>
+  <details class="connection-settings"><summary>连接地址</summary>
+    <label for="wsUrl">WebSocket 地址</label>
+    <input id="wsUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="connectionMsg" placeholder="ws://192.168.4.1/ws">
+  </details>  <div class="toolbar">
+
+    <button id="btnPing">测试连接延迟</button>
+    <button id="btnDevStats">设备统计</button>
+    <button id="btnHello">重新握手</button>
+  </div>
+  <div class="grid2">
+    <div class="card engine-card">
+      <h3>FPGA 设备状态</h3>
+      <dl class="kv">
+        <dt>FPGA 固件</dt><dd id="stFpgaFw">未查询</dd>
+        <dt>键位版本</dt><dd id="stKeymapRev">未查询</dd>
+        <dt>曲谱状态</dt><dd id="stScore">未查询</dd>
+        <dt>录音状态</dt><dd id="stRec">未查询</dd>
+        <dt>活跃振荡器</dt><dd id="stOscillators">未查询</dd>
+        <dt>音频引擎</dt><dd id="stEngine">未查询</dd>
+        <dt>FPGA CRC 错误</dt><dd id="stDevCrc">未查询（点设备统计）</dd>
+        <dt>Ping 往返</dt><dd id="stRtt">未测试</dd>
+      </dl>
+      <p class="note" id="deviceStatusNote" role="status">读取设备后显示实际状态。“未回传”表示尚未取得数据。</p>
+    </div>
+    <div class="card">
+      <h3>演奏面板</h3>
+      <dl class="kv">
+        <dt>面板模式</dt><dd id="stPanelMode">未查询</dd>
+        <dt>本地曲谱指引</dt><dd id="stLocalScore">未查询</dd>
+        <dt>新音符音色</dt><dd id="stPanelTimbre">未查询</dd>
+        <dt>编码器状态</dt><dd id="stEncoder">未查询</dd>
+      </dl>
+      <p class="note" id="panelHelp">读取状态后显示当前固件的操作方式。音色只影响新按下的键，压力片控制演奏音量。</p>
+    </div>
+    <details class="card full technical connection-stats">
+      <summary>连接统计<span class="summary-hint">通信数据与错误计数</span></summary>
+      <dl class="kv">
+        <dt>数据源</dt><dd id="stSource">未知</dd>
+        <dt>设备</dt><dd id="stDevice">—</dd>
+        <dt>协议</dt><dd id="stProto">—</dd>
+        <dt>UART 接收 / 发送</dt><dd id="stBytes">未回传</dd>
+        <dt>设备收帧 / 发帧</dt><dd id="stFrames">未回传</dd>
+        <dt>网页收帧 / 发帧</dt><dd id="stBrowserFrames">0 / 0</dd>
+        <dt>浏览器 CRC 错误</dt><dd id="stCrc">—</dd>
+        <dt>ESP UART CRC 错误</dt><dd id="stEspCrc">未回传</dd>
+        <dt>重发次数</dt><dd id="stRetry">—</dd>
+        <dt>桥接吞吐</dt><dd id="stRate">—</dd>
+      </dl>
+    </details>
+    <details class="card full technical">
+      <summary>设备容量与技术信息</summary>
+      <dl class="kv wide">
+        <dt>曲谱存储容量</dt><dd id="capBytes">未知</dd>
+        <dt>曲谱事件数量</dt><dd id="capEvents">未知</dd>
+        <dt>最大延迟采样</dt><dd id="capDelay">未知</dd>
+        <dt>支持的音色</dt><dd id="capTimbres">未知</dd>
+      </dl>
+      <p class="note" id="capNote">尚未读取设备状态：容量未知，上传前请先“读取状态”。</p>
+      <p class="note">容量为0表示设备未提供这项容量。这里的值来自FPGA回传；本地曲谱编辑可独立使用。</p>
+    </details>
+  </div>
+</details><details class="settings-group"><summary>琴键音高</summary><section id="tab-keymap" class="settings-body">
+  <div class="card">
+    <h2>八键音高映射</h2>
+    <p class="note">为8个琴键设置音高，默认是C大调。这里修改的是本地草稿，设备确认写入后才会影响演奏。</p>
+    <p id="keymapAvailability" class="feature-note pending" role="status">连接后查询设备支持情况。</p>
+    <div id="keymapGrid" class="keymap"></div>
+    <div class="row">
+      <label>版本号 <input id="keymapRev" type="number" min="0" max="255" value="1"></label>
+      <button id="btnKeymapGet">读取</button>
+      <button id="btnKeymapSet" class="primary">写入设备</button>
+      <button id="btnKeymapDefaults">草稿恢复默认</button>
+    </div>
+    <p id="keymapMsg" class="msg" role="status"></p>
+    <p class="muted" id="keymapHelp">写入成功后自动回读核对。按住的键保持原音高，重新按下使用新音高。重连保留，FPGA断电或重新下载后恢复默认。</p>
+  </div>
+</section></details><details class="settings-group"><summary>高级音色与效果</summary><section id="tab-params" class="settings-body">
+  <details class="card advanced-params">
+    <summary>高级音色与设备参数<span class="summary-hint">波形、效果、音量与诊断</span></summary>
+    <p class="note">先读取参数，再调节与写入。每次写入都会自动回读核对。</p>
+    <div class="row">
+      <button id="btnParamGetAll" class="primary">读取设备参数</button>
+      <span id="paramMsg" class="msg" role="status"></span>
+    </div>
+    <div class="row"><label for="paramFilter">显示范围</label><select id="paramFilter"><option value="available">当前可查询</option><option value="all">全部参数与后续接口</option></select></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="设备参数表">
+    <table id="paramTable">
+      <thead><tr><th>参数</th><th>ID</th><th>归属</th><th>范围</th><th>默认</th><th>值</th><th>最近结果</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </details>
+</section></details><details class="settings-group"><summary>链路诊断</summary><section id="tab-link" class="settings-body">
+  <div class="card">
+    <h2>高级链路诊断</h2>
+    <p id="loopbackAvailability" class="feature-note pending" role="status">设备支持情况尚未查询。</p>
+    <p class="note">用带序号与 CRC 的回环数据测量<b>有效载荷吞吐</b>，与真实录音数据区分开：
+      这些帧只用于链路测试，不会进入录音结果。</p>
+    <div class="row">
+      <label>模式
+        <select id="lbMode">
+          <option value="0">关闭</option>
+          <option value="1">回环（设备回显）</option>
+          <option value="2">设备连续生成</option>
+        </select>
+      </label>
+      <label>帧字节 <input id="lbLen" type="number" min="16" max="512" value="508"></label>
+      <label>帧率 <input id="lbFps" type="number" min="1" max="2000" value="64"></label>
+      <button id="btnLbApply">下发设置</button>
+      <button id="btnLbEchoOnce">单次回环</button>
+      <button id="btnLbReset">清零统计</button>
+    </div>
+    <dl class="kv wide">
+      <dt>统计窗口</dt><dd id="lbWindow">—</dd>
+      <dt>收到回环帧</dt><dd id="lbFrames">0</dd>
+      <dt>有效载荷吞吐</dt><dd id="lbRate">—</dd>
+      <dt>丢失/乱序帧</dt><dd id="lbLost">0</dd>
+      <dt>CRC 错误</dt><dd id="lbCrc">0</dd>
+      <dt>测量目标</dt><dd>持续 ≥ 50 kB/s 有效载荷（921600 8N1 的名义上限约 90 kB/s）</dd>
+    </dl>
+    <details class="technical"><summary>关于主机仿真与测试数据</summary>
+    <p class="note">仿真器按 <code>--device sim</code> 启动，数据源会标为“模拟”。它产生的音频是
+      <b>合成测试音</b>，仅用于验证 App/协议通路，绝不能当成整机录音。</p>
+    </details><pre id="lbInfo" class="out">查询状态或统计后，可在这里查看原始回传。</pre>
+  </div>
+</section></details><details class="settings-group"><summary>操作日志</summary><section id="tab-log" class="settings-body">
+  <div class="card">
+    <h2>操作与通信日志</h2>
+    <p class="note">排查问题时导出日志，保留按钮操作和设备回传。详细字节可按需开启。</p>
+    <div class="row">
+      <label><input id="logHex" type="checkbox"> 显示详细字节</label>
+      <label><input id="logAudio" type="checkbox"> 显示 AUDIO_DATA</label>
+      <button id="btnLogClear">清空</button>
+      <button id="btnLogExport">导出日志</button>
+      <button id="btnSelfCheck">运行 App 自检</button>
+    </div>
+    <pre id="log" class="out log" tabindex="0" aria-label="操作与通信日志"></pre>
+  </div>
+</section></details></section>
+</main>
+<footer class="foot">
+  <span>TANG INSTRUMENT <span class="footer-divider">/</span> <span id="appBuild">2026.11.01-r33</span> · 协议 <span id="footVer">1</span></span>
+  <span id="footSrc" class="muted"></span>
+</footer>
+
+<script src="c_comm.js"></script>
+<script src="score_import.js"></script>
+<script src="score_document.js"></script>
+<script src="preset_catalog.js"></script>
+<script src="challenge.js"></script>
+<script src="score_catalog.js"></script>
+<script src="score_library.js"></script>
+<script src="recording_library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

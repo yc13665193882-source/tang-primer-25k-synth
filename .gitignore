@@ -1,0 +1,69 @@
+# Source HTML and JSON are versioned (including configuration and evidence).
+# Explicit rules also override a development workspace's broader ignore rules.
+!*.html
+!*.json
+
+# Local build products and toolchains
+/build/
+**/.pio/
+**/.gradle/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+
+# Gowin: retain the two frozen implementation settings needed to rebuild.
+# Generate this vendor-owned wrapper locally; it is not part of the public tree.
+/fpga/c_u1_full/src/gowin_adc.v
+!fpga/c_u1_full/impl/
+**/impl/*
+!fpga/c_u1_full/impl/c_u1_full_process_config.json
+!fpga/c_u1_full/impl/_process_config.json
+*.gprj.user
+*.gprj.bak
+*.gao
+*.fs
+*.vm
+*.rpt
+*.log
+
+# Simulation products
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.wlf
+transcript
+
+# Compiled firmware / Android packages are not part of this source release.
+*.bin
+*.elf
+*.o
+*.obj
+*.class
+*.dex
+*.apk
+*.aab
+*.zip
+
+# Local signing keys and user configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+.env
+.env.*
+!.env.example
+
+# Editors and OS metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5A-25A" pn="GW5A-LV25MG121NC1/I0">gw5a25a-002</Device>
+    <FileList>
+        <File path="src/adc_sensor.v" type="file.verilog" enable="1" />
+        <File path="src/audio_clock_gen.v" type="file.verilog" enable="1" />
+        <File path="src/audio_commit_u1.v" type="file.verilog" enable="1" />
+        <File path="src/audio_fx_u1.v" type="file.verilog" enable="1" />
+        <File path="src/c_business_u1.v" type="file.verilog" enable="1" />
+        <File path="src/c_service_core_u1.v" type="file.verilog" enable="1" />
+        <File path="src/cc_frame_full_u1.v" type="file.verilog" enable="1" />
+        <File path="src/cc_service_uart_u1.v" type="file.verilog" enable="1" />
+        <File path="src/cc_uart_u1.v" type="file.verilog" enable="1" />
+        <File path="src/challenge_core_u1.v" type="file.verilog" enable="1" />
+        <File path="src/challenge_display_u1.v" type="file.verilog" enable="1" />
+        <File path="src/challenge_query_u1.v" type="file.verilog" enable="1" />
+        <File path="src/display_snapshot_u1.v" type="file.verilog" enable="1" />
+        <File path="src/expression_control_u1.v" type="file.verilog" enable="1" />
+        <File path="src/expression_stereo_u1.v" type="file.verilog" enable="1" />
+        <File path="src/fft128.v" type="file.verilog" enable="1" />
+        <File path="src/gowin_adc.v" type="file.verilog" enable="1" />
+        <File path="src/i2s_tx_u1.v" type="file.verilog" enable="1" />
+        <File path="src/key_events_u1.v" type="file.verilog" enable="1" />
+        <File path="src/keys_runtime_u1.v" type="file.verilog" enable="1" />
+        <File path="src/panel_performance_remote_u1.v" type="file.verilog" enable="1" />
+        <File path="src/pressure_gain_u1.v" type="file.verilog" enable="1" />
+        <File path="src/record_downsample_u1.v" type="file.verilog" enable="1" />
+        <File path="src/record_packet_u1.v" type="file.verilog" enable="1" />
+        <File path="src/remote_params_u1.v" type="file.verilog" enable="1" />
+        <File path="src/score_builtin_logic_u1.v" type="file.verilog" enable="1" />
+        <File path="src/score_player_u1.v" type="file.verilog" enable="1" />
+        <File path="src/score_store_u1.v" type="file.verilog" enable="1" />
+        <File path="src/sync_debounce_u1.v" type="file.verilog" enable="1" />
+        <File path="src/synth_core_u1.v" type="file.verilog" enable="1" />
+        <File path="src/top_u1.v" type="file.verilog" enable="1" />
+        <File path="src/visual_core_u1.v" type="file.verilog" enable="1" />
+        <File path="src/wavetable_rom_u1.v" type="file.verilog" enable="1" />
+        <File path="src/board.cst" type="file.cst" enable="1" />
+        <File path="src/board.sdc" type="file.sdc" enable="1" />
+        <File path="src/key_hold_u1.v" type="file.verilog" enable="1" />
+    </FileList>
+</Project>

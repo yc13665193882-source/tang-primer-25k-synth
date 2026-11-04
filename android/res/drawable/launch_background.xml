@@ -1,0 +1,1 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item android:drawable="@color/launch_black"/><item android:width="180dp" android:height="198dp" android:gravity="center" android:drawable="@drawable/launch_brand"/></layer-list>

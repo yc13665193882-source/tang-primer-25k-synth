@@ -1,0 +1,13 @@
+# Partition table for the ESP32-C3-MINI-1-N4 (4 MB flash).
+#
+# ESP-IDF's stock "single factory app, no OTA" table gives the app only 1 MB and
+# this firmware (Wi-Fi + NimBLE + HTTP/WS + the embedded App) does not fit: the
+# first successful link reported
+#     Flash: 118.8% (used 1245912 bytes from 1048576 bytes)
+# There is no OTA requirement in this project (the board is flashed over USB with
+# the CH340K), so the app partition gets 3 MB and OTA is left out on purpose.
+#
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x300000,

@@ -1,0 +1,54 @@
+# ESP32-C3 firmware defaults for the C-COMM/1 link/App bridge.
+# PlatformIO feeds this into the ESP-IDF sdkconfig for the esp32c3 env.
+
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
+CONFIG_BT_NIMBLE_EXT_ADV=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=517
+
+# UART1 runs at 921600 with hardware flow control; give it a deep FIFO.
+CONFIG_ESP_CONSOLE_UART_NUM=0
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=3072
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_WS_SUPPORT=y
+# Required for httpd_uri_t.ws_post_handshake_cb: ESP-IDF answers a WebSocket
+# upgrade itself and never calls the URI handler for it
+# (components/esp_http_server/src/httpd_uri.c:339-365), so this callback is the
+# only hook that runs once the socket is a real WS session. Without it the App
+# connects but is never registered as a client, no bridge_hello/stats is sent
+# and the App's data-source banner stays "未知".
+CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT=y
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# Bound transient Wi-Fi TX copies while HTTP assets and audio streaming share
+# the C3 heap with BLE/UART. Default 32 buffers exhausted heap on this board;
+# TCP applies backpressure when this eight-buffer window is busy.
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=8
+# Restore the pre-probe send window: the 2-MSS experiment did not fix the
+# device failure and reduced room for continuous 32 kB/s recording traffic.
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=5760
+# Required by this SDK's LWIP_NETIF_TX_SINGLE_PBUF=1. Disabling oversize is
+# rejected by lwIP init.c; reduce small-write overhead in the application.
+CONFIG_LWIP_TCP_OVERSIZE_MSS=y
+
+# The module is an ESP32-C3-MINI-1-N4 (4 MB, vendor schematic
+# docs/hardware/h2_2026-10-13/vendor_ESP32_C3_dual_typec_schematic.pdf) and the
+# PlatformIO board esp32-c3-devkitm-1 declares 4MB. ESP-IDF's own default is
+# 2 MB, which made the build print
+#   Warning! Flash memory size mismatch detected. Expected 4MB, found 2MB!
+# and would leave the 3 MB app partition in partitions.csv unflashable.
+# If the real module turns out to be 2 MB, this line and partitions.csv must be
+# reduced together -- do not change one without the other.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"

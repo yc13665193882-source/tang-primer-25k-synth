@@ -1,0 +1,2 @@
+localparam [31:0] SCORE_BYTES=32'd86,SCORE_CRC=32'h93fa29da;
+localparam [15:0] SCORE_EVENTS=16'd9,SCORE_TEMPO=16'd84;

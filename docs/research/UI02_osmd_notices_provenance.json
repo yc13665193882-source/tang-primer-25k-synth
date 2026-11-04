@@ -1,0 +1,59 @@
+{
+  "source_map": "https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/download/2.2.1/opensheetmusicdisplay.min.js.map",
+  "source_map_sha256": "523dfb6b784103d8000443017fb4cf5d1e9ae1fb166f648ed1d36be80ed184cd",
+  "declared_dependencies": {
+    "@types/vexflow": "^1.2.38",
+    "jszip": "3.10.1",
+    "loglevel": "^1.8.0",
+    "typescript-collections": "^1.3.3",
+    "vexflow": "1.2.93"
+  },
+  "runtime_matches_release_except_sourceMappingURL": true,
+  "packages": [
+    {
+      "name": "jszip",
+      "version": "3.10.1",
+      "declared_version": "3.10.1",
+      "source_map_module_matches_package": true,
+      "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+      "package_sha256": "5117f4a2a645aeb307bf3b829c575ad58135cc97e75291e594532ab5b5b21b23",
+      "licence_files": [
+        "package/LICENSE.markdown"
+      ]
+    },
+    {
+      "name": "loglevel",
+      "version": "1.9.2",
+      "declared_version": "^1.8.0",
+      "source_map_module_matches_package": true,
+      "url": "https://registry.npmjs.org/loglevel/-/loglevel-1.9.2.tgz",
+      "package_sha256": "9d9aadc0cb581318551ba42f04fe336e3876b42a294cae2d80500e49bdf728ee",
+      "licence_files": [
+        "package/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "typescript-collections",
+      "version": "1.3.3",
+      "declared_version": "^1.3.3",
+      "source_map_module_matches_package": true,
+      "url": "https://registry.npmjs.org/typescript-collections/-/typescript-collections-1.3.3.tgz",
+      "package_sha256": "fb50692eb34260166c263e258ac67713fd8204cee5cceea9f46706421431af6f",
+      "licence_files": [
+        "package/LICENSE"
+      ]
+    },
+    {
+      "name": "vexflow",
+      "version": "1.2.93",
+      "declared_version": "1.2.93",
+      "source_map_module_matches_package": true,
+      "url": "https://registry.npmjs.org/vexflow/-/vexflow-1.2.93.tgz",
+      "package_sha256": "292904cb4c723d1b89f6d2e2c289a2362d7bb8e7310b3eb8d0004027bdb1f48f",
+      "licence_files": [
+        "package/LICENSE"
+      ]
+    }
+  ],
+  "combined_notices_sha256": "372486084844955a2971264d2fee10217047df4a9fcec68e07b65c2321258c42"
+}

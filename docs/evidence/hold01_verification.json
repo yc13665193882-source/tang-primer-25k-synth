@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "release": "HOLD01-VOICE8-J6",
+  "date": "2026-11-01",
+  "hardware_programmed": false,
+  "hardware_tests": "pending",
+  "fw": "1.8",
+  "app": "2026.11.01-r33",
+  "encoder": {
+    "A": "J6-6 / J5",
+    "B": "J6-8 / H7"
+  },
+  "parameter": 42,
+  "capability": 64,
+  "voices": 8,
+  "partials_per_voice": 32,
+  "sample_rate_hz": 48000,
+  "timing": {
+    "status": "PASS",
+    "target_mhz": 76.8,
+    "tool_fmax_mhz": 76.93,
+    "extra_setup_reserve_ns": 0.65,
+    "reserve_verified": true,
+    "violations": {
+      "Setup": 0,
+      "Hold": 0
+    },
+    "paths": [
+      {
+        "slack_ns": 0.022,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/storage/memory_memory_0_0_s"
+      },
+      {
+        "slack_ns": 0.032,
+        "from": "u_services/business/player/tick_increment_1_s0",
+        "to": "u_services/business/player/g_challenge.core/latest_tick_8_s0"
+      },
+      {
+        "slack_ns": 0.079,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_25_s2"
+      },
+      {
+        "slack_ns": 0.079,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_31_s2"
+      },
+      {
+        "slack_ns": 0.102,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/storage/memory_memory_0_0_s"
+      },
+      {
+        "slack_ns": 0.105,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/storage/memory_memory_0_0_s"
+      },
+      {
+        "slack_ns": 0.132,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/perfect_count_0_s1"
+      },
+      {
+        "slack_ns": 0.132,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/perfect_count_7_s1"
+      },
+      {
+        "slack_ns": 0.132,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/perfect_count_8_s1"
+      },
+      {
+        "slack_ns": 0.132,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/perfect_count_9_s1"
+      },
+      {
+        "slack_ns": 0.152,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_21_s2"
+      },
+      {
+        "slack_ns": 0.152,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_24_s2"
+      },
+      {
+        "slack_ns": 0.163,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/resolved_notes_2_s1"
+      },
+      {
+        "slack_ns": 0.21,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/storage/memory_memory_0_0_s"
+      },
+      {
+        "slack_ns": 0.235,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/storage/memory_memory_0_0_s"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_8_s0"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_9_s0"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_10_s0"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_11_s0"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_12_s0"
+      },
+      {
+        "slack_ns": 0.25,
+        "from": "u_keys/keys_down_3_s0",
+        "to": "u_notes/batch_frame_13_s0"
+      },
+      {
+        "slack_ns": 0.257,
+        "from": "u_services/business/player/g_challenge.core/pipe_duration_3_s0",
+        "to": "u_services/business/player/g_challenge.core/points_17_s1"
+      },
+      {
+        "slack_ns": 0.268,
+        "from": "u_services/business/store/expected_crc_0_s0",
+        "to": "u_services/business/store/validate_address_3_s2"
+      },
+      {
+        "slack_ns": 0.281,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_18_s2"
+      },
+      {
+        "slack_ns": 0.281,
+        "from": "u_services/business/store/bank1_hi_bank1_hi_0_0_s",
+        "to": "u_services/business/store/max_end_20_s2"
+      }
+    ],
+    "changed_inputs": [],
+    "resources": {
+      "Logic": [
+        21625,
+        23040
+      ],
+      "Register": [
+        14686,
+        23280
+      ],
+      "CLS": [
+        11467,
+        11520
+      ],
+      "BSRAM": [
+        45,
+        56
+      ],
+      "DSP": [
+        25,
+        28
+      ]
+    }
+  },
+  "integration": {
+    "frames": 63641,
+    "max_render_cycles": 857,
+    "i2s_peaks": 256,
+    "recording_samples": 1007
+  },
+  "fpga_fs_sha256": "ddd7bd88bb615f338bde132cba19187ce5fb96167c30560b9054f1d789bfeb99",
+  "esp_sha256": "66dd75a2f342fd590c7f5129472cd6e1ea56f743a0a9a862767810e4f6c4e088",
+  "apk_sha256": "5bb9ce9d5c447dcdface6df9046b67bff91d50bc0cb32109c9c29aa8e884d9ee",
+  "source_sha256": "fc8abde55c743d880a031697050b2da1640293f383ac6e891bfece810d257781",
+  "stable_archives_preserved": true
+}

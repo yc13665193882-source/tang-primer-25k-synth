@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-04",
+  "baseline": "HOLD01-VOICE8-J6",
+  "status": "PASS",
+  "license": {
+    "original_code": "MIT",
+    "copyright_holder": "The Professionals",
+    "third_party_scope": "../../THIRD_PARTY_NOTICES.md"
+  },
+  "published_fpga": {
+    "baseline_manifest": "fpga_source_manifest.json",
+    "matching_files": 38,
+    "matching_rtl_files": 33,
+    "excluded_vendor_file": "fpga/c_u1_full/src/gowin_adc.v",
+    "adapted_file": "fpga/run_all.tcl",
+    "adaptation": "Check local ADC configuration before opening the Gowin project."
+  },
+  "clean_source_quick_tests": {
+    "source": "Export of the staged source using git checkout-index; no local ADC or build products.",
+    "result": {
+      "suite": "quick",
+      "simulator": "modelsim",
+      "compile_only": false,
+      "checks": {
+        "keys": {
+          "status": "PASS",
+          "seconds": 15.983,
+          "log": "build/tests/keys/run-modelsim.log"
+        },
+        "app": {
+          "status": "PASS",
+          "seconds": 0.444,
+          "log": "build/tests/app.log"
+        }
+      },
+      "status": "PASS"
+    },
+    "key_checks": 16,
+    "missing_adc_check_exit_code": 1
+  },
+  "adc_preflight": {
+    "existing_local_file": "PASS",
+    "missing_file_rejected": true,
+    "wrong_fscal_rejected": true,
+    "installation_preserved_bytes": "0f829f697cdaae6dc6246f0eba0ab09e8eca8daf8f3d9cb390ede501073f4127",
+    "tcl_control_flow": {
+      "valid": "PASS",
+      "missing_stops_before_open": "PASS",
+      "synthesis_stubbed": true
+    },
+    "gui_regeneration_performed": false
+  },
+  "third_party": {
+    "osmd_runtime_sha256": "224ee5bee61d31ff3d07ade025f931a6cecd394cb54d2e39b1e7af2f0c7f1f5d",
+    "combined_notice_sha256": "e1a9be5e2a9dcec5a6a8a0786ecb8119997ab8f83294b78e58a4261c84769401",
+    "combined_notice_bytes": 47556,
+    "provenance": "../research/OSMD_LICENSE_COMPLETION_2026-11-04.json",
+    "notice_in_esp_and_apk": "PASS"
+  },
+  "esp": {
+    "status": "PASS",
+    "environment": "esp32c3",
+    "version": "HOLD01-20261101",
+    "web_version": "2026.11.01-r33",
+    "firmware_bytes": 1684064,
+    "firmware_sha256": "db530efb065637f4ca1dc319e44f9af4625a278b1929d315f95102e95a5f73df",
+    "verified_assets": 13,
+    "binary_published": false
+  },
+  "android": {
+    "status": "PASS",
+    "version_code": 133,
+    "version_name": "1.33-candidate",
+    "apk_bytes": 526526,
+    "apk_sha256": "25eccf692c658c43adb7ae642c013578f31496556502b0e45fa45f13b6a52a70",
+    "verified_assets": 17,
+    "native_asset_policy_checks": 21,
+    "signing": "Local development key, excluded from Git.",
+    "binary_published": false
+  },
+  "scope": {
+    "full_fpga_build_rerun": false,
+    "full_integration_simulation_rerun": false,
+    "previous_full_verification": "preparation_verification.json",
+    "hardware_programmed": false,
+    "apk_installed": false,
+    "binary_release": false
+  }
+}

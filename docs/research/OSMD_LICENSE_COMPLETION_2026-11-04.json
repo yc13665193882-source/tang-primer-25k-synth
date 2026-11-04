@@ -1,0 +1,549 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "OSMD 2.2.1 browser bundle and generated ESP web assets; not an ESP SDK binary license audit",
+  "runtime": {
+    "path": "app/vendor/osmd-2.2.1.min.js",
+    "sha256": "224ee5bee61d31ff3d07ade025f931a6cecd394cb54d2e39b1e7af2f0c7f1f5d",
+    "unchanged": true
+  },
+  "source_map": {
+    "url": "https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/download/2.2.1/opensheetmusicdisplay.min.js.map",
+    "sha256": "523dfb6b784103d8000443017fb4cf5d1e9ae1fb166f648ed1d36be80ed184cd"
+  },
+  "jszip": {
+    "version": "3.10.1",
+    "package_url": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+    "package_sha256": "5117f4a2a645aeb307bf3b829c575ad58135cc97e75291e594532ab5b5b21b23",
+    "source_map_embedded_minified_matches_npm": true,
+    "minified_sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+    "matching_reference": "dist/jszip.js unminified counterpart from the same official npm archive",
+    "browserify_module_count": 54,
+    "selected_license": "MIT"
+  },
+  "matching_method": "Compare source modules to the official JSZip unminified browser bundle from the same archive as the exactly matched minified bundle; normalize CRLF and trim outer whitespace only. For immediate and setImmediate, verify the exact Browserify global wrapper separately. Matched versions identify source-equivalent official releases, not an independently recovered historical lockfile.",
+  "nested_dependencies": [
+    {
+      "name": "pako",
+      "matched_version": "1.0.5",
+      "source": "https://registry.npmjs.org/pako/-/pako-1.0.5.tgz",
+      "package_sha256": "6d7efd8e218516a28d5521c8f20446045107486d93afc55eff9b7eb3042ef2be",
+      "license_file": "package/LICENSE",
+      "license_sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+      "source_matches": [
+        {
+          "browserify_module": 38,
+          "package_file": "index.js",
+          "match": "exact source body",
+          "source_sha256": "e7ec4e35d94d01a2e4ee5dca62b8fb08ac7411596edb54b398651f4eb563561d"
+        },
+        {
+          "browserify_module": 39,
+          "package_file": "lib/deflate.js",
+          "match": "exact source body",
+          "source_sha256": "ff73ac7ba3148e4ae51eb8677b7d25c92e9f4659b6ee71bbfd45b05f7ac1ee4f"
+        },
+        {
+          "browserify_module": 40,
+          "package_file": "lib/inflate.js",
+          "match": "exact source body",
+          "source_sha256": "d7162a518d9f7fe5078c94945abccf06c62193d767850352c63fa5e145e7926a"
+        },
+        {
+          "browserify_module": 41,
+          "package_file": "lib/utils/common.js",
+          "match": "exact source body",
+          "source_sha256": "52bc6841fd5cc924c7541952b8597e2d1f61486afaf30dc846655dedb203aed0"
+        },
+        {
+          "browserify_module": 42,
+          "package_file": "lib/utils/strings.js",
+          "match": "exact source body",
+          "source_sha256": "38541f42baa4be9aec20420c78199b18558d3a0198cddfe4d77495b453dda4d0"
+        },
+        {
+          "browserify_module": 43,
+          "package_file": "lib/zlib/adler32.js",
+          "match": "exact source body",
+          "source_sha256": "271c7261741d2cb398a08e8e78c6a97060b92176e23aee0cf61aef0329f74824"
+        },
+        {
+          "browserify_module": 44,
+          "package_file": "lib/zlib/constants.js",
+          "match": "exact source body",
+          "source_sha256": "e0c4148ed267a27f03aba9f9a34cba4bade2090c0f12905907539e38c842abbc"
+        },
+        {
+          "browserify_module": 45,
+          "package_file": "lib/zlib/crc32.js",
+          "match": "exact source body",
+          "source_sha256": "213f85e8b2e52e2cf6f7634897197400f7ddaed587274f160045f0b548ec21da"
+        },
+        {
+          "browserify_module": 46,
+          "package_file": "lib/zlib/deflate.js",
+          "match": "exact source body",
+          "source_sha256": "935091ca4d270c0771d5cd91728fb6ec34e13eafe2bdfe31fa1befbfd6f124c1"
+        },
+        {
+          "browserify_module": 47,
+          "package_file": "lib/zlib/gzheader.js",
+          "match": "exact source body",
+          "source_sha256": "8fa0b4995cea477be96b8783a7d6c7cf5fec96765c2108c3bd52e77104bfdbd3"
+        },
+        {
+          "browserify_module": 48,
+          "package_file": "lib/zlib/inffast.js",
+          "match": "exact source body",
+          "source_sha256": "3c7d4962aaf646acf5556d4c011eed4ec1adc27e8a97933ad21668ec8c192cb6"
+        },
+        {
+          "browserify_module": 49,
+          "package_file": "lib/zlib/inflate.js",
+          "match": "exact source body",
+          "source_sha256": "45d69ee3d5bd3c0a7b01dd59c97808da011935f9a7d54d2579b3834a3f7fa8df"
+        },
+        {
+          "browserify_module": 50,
+          "package_file": "lib/zlib/inftrees.js",
+          "match": "exact source body",
+          "source_sha256": "75f75d8ae4a7bed86f90a4a38f70c5d95e807515e9326801f9a073a7f2bf8bc7"
+        },
+        {
+          "browserify_module": 51,
+          "package_file": "lib/zlib/messages.js",
+          "match": "exact source body",
+          "source_sha256": "eec5f5d6b8120ada9cd48a3ca0a253c64777906e835477b090e053434d38cf6c"
+        },
+        {
+          "browserify_module": 52,
+          "package_file": "lib/zlib/trees.js",
+          "match": "exact source body",
+          "source_sha256": "5bad21708076603f9c2e8edf517deca65a6db14d34fc690cb6f81ebeffd6155f"
+        },
+        {
+          "browserify_module": 53,
+          "package_file": "lib/zlib/zstream.js",
+          "match": "exact source body",
+          "source_sha256": "5fa10c7a59ca99113cf92d1260e56cbd6282e15afa85dc8a0eb8e8d6d2321298"
+        }
+      ],
+      "zlib_notice": {
+        "text_sha256": "4125652cdbd6fdba9b60c839df6abeb3fc9da98fca00b4cab15157951e080804",
+        "package_files": [
+          "lib/zlib/adler32.js",
+          "lib/zlib/constants.js",
+          "lib/zlib/crc32.js",
+          "lib/zlib/deflate.js",
+          "lib/zlib/gzheader.js",
+          "lib/zlib/inffast.js",
+          "lib/zlib/inflate.js",
+          "lib/zlib/inftrees.js",
+          "lib/zlib/messages.js",
+          "lib/zlib/trees.js",
+          "lib/zlib/zstream.js"
+        ]
+      },
+      "license_expression": "MIT AND Zlib"
+    },
+    {
+      "name": "lie",
+      "matched_version": "3.3.0",
+      "source": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz",
+      "package_sha256": "2db8461cd4a10e2fc3588c8c55da34d33465ff81cc19c72416bbcaec7ee6a36e",
+      "license_file": "package/license.md",
+      "license_sha256": "5c81b0caa98593408b03125efa25efe622341ed87ae55561968828cd887d64a4",
+      "source_matches": [
+        {
+          "browserify_module": 37,
+          "package_file": "lib/browser.js",
+          "match": "exact source body",
+          "source_sha256": "512e8898e512d2029d12067b8e059a9733fe7e43d0ea98f532522d34582e3e59"
+        }
+      ],
+      "license_expression": "MIT"
+    },
+    {
+      "name": "immediate",
+      "matched_version": "3.0.6",
+      "source": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz",
+      "package_sha256": "98c792f39650b00818c05dcc407902034dc4092f368596b37658d44f28739d11",
+      "license_file": "package/LICENSE.txt",
+      "license_sha256": "809e66de579fb7d92503848bbe6d1f348f4f6521a71e5d294fe7cc0c87a3b4ff",
+      "source_matches": [
+        {
+          "browserify_module": 36,
+          "package_file": "lib/browser.js",
+          "match": "exact source body with Browserify global wrapper",
+          "source_sha256": "a736ab3e296a0637d040603df55a5943d1f850e51c94f8595965c4875e307512"
+        }
+      ],
+      "license_expression": "MIT"
+    },
+    {
+      "name": "setimmediate",
+      "matched_version": "1.0.5",
+      "source": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz",
+      "package_sha256": "5cb9fc22698364ed42c02d6aa3dc50ffeafa68452ae84699672e3dfd74922c9e",
+      "license_file": "package/LICENSE.txt",
+      "license_sha256": "c4b4ad3a5746f1f5249a6dd90396ec519264e1bb02e01e48a6522c48a3a97cb4",
+      "source_matches": [
+        {
+          "browserify_module": 54,
+          "package_file": "setImmediate.js",
+          "match": "exact source body with Browserify global wrapper",
+          "source_sha256": "9dc2eb8ff83f16f42fa5d9721bc15ac5a0b12eca91d185b7840dacf3381b3cd7"
+        }
+      ],
+      "license_expression": "MIT"
+    }
+  ],
+  "pako_version_comparison": [
+    {
+      "version": "1.0.2",
+      "match_count": 3,
+      "matching_modules": [
+        38,
+        41,
+        42
+      ],
+      "package_sha256": "9a214c0910a3c86f705f977926acd538657ab5b90a8564995f423694ce2f2987"
+    },
+    {
+      "version": "1.0.3",
+      "match_count": 3,
+      "matching_modules": [
+        38,
+        41,
+        42
+      ],
+      "package_sha256": "4433de2f31af16cfb1e4295c963e683dc9ed687b001b2896f6fe051b5410da25"
+    },
+    {
+      "version": "1.0.4",
+      "match_count": 5,
+      "matching_modules": [
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "package_sha256": "6a76e1c5914b4b93dad1331e90e780fd992345dc09d33a33b7317f779e564979"
+    },
+    {
+      "version": "1.0.5",
+      "match_count": 16,
+      "matching_modules": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "package_sha256": "6d7efd8e218516a28d5521c8f20446045107486d93afc55eff9b7eb3042ef2be"
+    },
+    {
+      "version": "1.0.6",
+      "match_count": 8,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "49c8d86933be2e8c7dac035565f344439a619623d7173984e93d2198922e4f5b"
+    },
+    {
+      "version": "1.0.7",
+      "match_count": 8,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "00bf1e5e469578d5b348f5f14023fc1322cf411e6d5ed3f17b3bf01666959daf"
+    },
+    {
+      "version": "1.0.8",
+      "match_count": 7,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "f4a0e5d9a04460f7b6456c9724f80dd46b6d720e898f00e220de2167e655f607"
+    },
+    {
+      "version": "1.0.9",
+      "match_count": 7,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "233ccb1a7f7a451ed86862db6883b6bda467f882cae80bf819bf33f05bd79415"
+    },
+    {
+      "version": "1.0.10",
+      "match_count": 7,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "226e4f109397e7f7e634d6124607a716b0bd9c95a41348910516ba60f36bf8ff"
+    },
+    {
+      "version": "1.0.11",
+      "match_count": 7,
+      "matching_modules": [
+        38,
+        44,
+        45,
+        47,
+        50,
+        51,
+        53
+      ],
+      "package_sha256": "0d4028dc0352a740c30cbfd772917f2744986d42bfa0b06ec7642bffe7ad3941"
+    }
+  ],
+  "additional_source_notices": [
+    {
+      "notice": "// Copyright 2013 Basarat Ali Syed. All Rights Reserved.",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/typescript-collections/dist/lib/index.js"
+      ]
+    },
+    {
+      "notice": "// Licensed under MIT open source license http://opensource.org/licenses/MIT",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/typescript-collections/dist/lib/index.js"
+      ]
+    },
+    {
+      "notice": "// [VexFlow](http://vexflow.com) - Copyright (c) Mohit Muthanna 2010.",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/vex.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/fraction.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/registry.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/element.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/glyph.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tables.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/canvascontext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/raphaelcontext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/svgcontext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/renderer.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stem.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tuplet.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/beam.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/voice.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/staveconnector.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tickable.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/note.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/notehead.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stemmablenote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/modifier.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavenote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/music.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/accidental.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/notesubgroup.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavetie.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/gracenotegroup.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/strokes.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stringnumber.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tickcontext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/articulation.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/ornament.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/annotation.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/bend.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/vibrato.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/modifiercontext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/formatter.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavemodifier.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavebarline.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/staverepetition.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavesection.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavetempo.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/textnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavetext.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/keysignature.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/timesignature.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavevolta.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stave.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tabstave.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tabnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/vibratobracket.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/clefnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/keysignote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/timesignote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tabslide.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/gracenote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/gracetabnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tuning.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/stavehairpin.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/textdynamics.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/staveline.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/pedalmarking.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/textbracket.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/barnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/ghostnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tremolo.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/crescendo.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/parser.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/easyscore.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/factory.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/system.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/index.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/keymanager.js"
+      ]
+    },
+    {
+      "notice": "// Copyright Mohit Muthanna 2010",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/boundingbox.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/dot.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/frethandfinger.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/multimeasurerest.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/clefnote.js",
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/curve.js"
+      ]
+    },
+    {
+      "notice": "// Copyright Mohit Cheppudira 2010",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/canvascontext.js"
+      ]
+    },
+    {
+      "notice": "// / [VexFlow](http://vexflow.com) - Copyright (c) Mohit Muthanna 2010.",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/tabtie.js"
+      ]
+    },
+    {
+      "notice": "// [VexFlow](http://vexflow.com) - Copyright (c) Mohit Muthanna Cheppudira 2013.",
+      "source_map_files": [
+        "webpack://opensheetmusicdisplay/./node_modules/vexflow/src/clef.js"
+      ]
+    }
+  ],
+  "notice": {
+    "path": "app/vendor/osmd-LICENSE.txt",
+    "previous_sha256": "372486084844955a2971264d2fee10217047df4a9fcec68e07b65c2321258c42",
+    "previous_bytes_retained_as_prefix": true,
+    "sha256": "e1a9be5e2a9dcec5a6a8a0786ecb8119997ab8f83294b78e58a4261c84769401",
+    "bytes": 47556,
+    "added_text_bytes": 7780
+  },
+  "esp_embedded_assets": {
+    "asset_count": 13,
+    "aggregate_digest": "c12ee17e616c2399425eb4fdb578e019ecf7f07f5474a3722304fa6022989f0c",
+    "generated_files_changed": [
+      "cc_www_assets.h",
+      "cc_www_assets.c"
+    ],
+    "checks": {
+      "index.html": {
+        "raw_sha256": "f471495fcdd1f6b40005679758f8c4952232437cdce84438939f4257f2cc1e95",
+        "gzip_bytes": 10204,
+        "decompressed_matches": true
+      },
+      "c_comm.js": {
+        "raw_sha256": "acf10025cb882476aabaae0856e010ac3ec611266b0bac0cbf2ba3446a76fc44",
+        "gzip_bytes": 14328,
+        "decompressed_matches": true
+      },
+      "app.js": {
+        "raw_sha256": "3ea41bbd5523ce05772579c19fe80f884b3e8969065b491d928438cfa8a77590",
+        "gzip_bytes": 46230,
+        "decompressed_matches": true
+      },
+      "score_import.js": {
+        "raw_sha256": "9c7e57d2af2cf7acf17e69266825b56fb3de611f9053376a99a96119b41d1594",
+        "gzip_bytes": 3847,
+        "decompressed_matches": true
+      },
+      "score_document.js": {
+        "raw_sha256": "cf116d59060af71ad5c043712dcf729449081c291ff1e2d513c4d7954056b752",
+        "gzip_bytes": 3933,
+        "decompressed_matches": true
+      },
+      "preset_catalog.js": {
+        "raw_sha256": "fe6756e45fafd24deeed35d94e8b851ab36376bbfa359b965d77d90df8eceef4",
+        "gzip_bytes": 621,
+        "decompressed_matches": true
+      },
+      "challenge.js": {
+        "raw_sha256": "efe6cd61bccbe50dda1fbf5c1caed70967b81f63135e47a91e0290bdd4bc6161",
+        "gzip_bytes": 1612,
+        "decompressed_matches": true
+      },
+      "style.css": {
+        "raw_sha256": "e421fb93cef0f12121185d353a279d5e3da54ae88f6f1292580757e2134dffad",
+        "gzip_bytes": 6730,
+        "decompressed_matches": true
+      },
+      "score_catalog.js": {
+        "raw_sha256": "7c31fc99eda9c44f29341a0452786a1fa04103c4b1996b84880d496737925cdc",
+        "gzip_bytes": 2187,
+        "decompressed_matches": true
+      },
+      "score_library.js": {
+        "raw_sha256": "2b7c7474a701572362a38cde72100aa5bedc30fa1bc25826554b10c19251a73b",
+        "gzip_bytes": 5662,
+        "decompressed_matches": true
+      },
+      "recording_library.js": {
+        "raw_sha256": "b82c35ae82dd139546794ab77fa42c9f4baa372bf26753eaab59bc4d740edc67",
+        "gzip_bytes": 4760,
+        "decompressed_matches": true
+      },
+      "vendor/osmd-2.2.1.min.js": {
+        "raw_sha256": "224ee5bee61d31ff3d07ade025f931a6cecd394cb54d2e39b1e7af2f0c7f1f5d",
+        "gzip_bytes": 360109,
+        "decompressed_matches": true
+      },
+      "vendor/osmd-LICENSE.txt": {
+        "raw_sha256": "e1a9be5e2a9dcec5a6a8a0786ecb8119997ab8f83294b78e58a4261c84769401",
+        "gzip_bytes": 14480,
+        "decompressed_matches": true
+      }
+    }
+  },
+  "historical_record_preserved": "docs/research/UI02_osmd_notices_provenance.json",
+  "software_binary_rebuild_performed": false
+}

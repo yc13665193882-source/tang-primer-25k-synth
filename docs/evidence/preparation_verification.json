@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-03",
+  "baseline": "HOLD01-VOICE8-J6",
+  "status": "PASS",
+  "source_integrity": {
+    "frozen_fpga_files_matched": 40,
+    "software_snapshot_files": 89,
+    "software_snapshot_exact_matches": 88,
+    "software_configuration_adaptations": [
+      "firmware/esp32c3/CMakeLists.txt: explicit HOLD01 project version"
+    ],
+    "original_project_modified": false
+  },
+  "fpga": {
+    "status": "PASS",
+    "tool": "Gowin IDE V1.9.11.03 Education",
+    "target_mhz": 76.8,
+    "tool_fmax_mhz": 76.93,
+    "setup_violations": 0,
+    "hold_violations": 0,
+    "extra_setup_reserve_ns": 0.65,
+    "reserve_verified": true,
+    "worst_setup_slack_ns": 0.022,
+    "resources": {
+      "Logic": [
+        21625,
+        23040
+      ],
+      "Register": [
+        14686,
+        23280
+      ],
+      "CLS": [
+        11467,
+        11520
+      ],
+      "BSRAM": [
+        45,
+        56
+      ],
+      "DSP": [
+        25,
+        28
+      ]
+    },
+    "bitstream_sha256": "26811c71aecb22f2dd25089f8d0fb840c2e7b8b49ea071a7ab8c8e8f04a72efb",
+    "frozen_bitstream_sha256": "ddd7bd88bb615f338bde132cba19187ce5fb96167c30560b9054f1d789bfeb99",
+    "timing_report_sha256": "ffd463e19347b53d07c38bad17ef0bf83711ae43884a3b67bc207a4c1ab10f0d",
+    "log": "build/verification/gowin_build.log",
+    "bitstream_matches_frozen": false,
+    "noncomment_bitstream_content_matches_frozen": true
+  },
+  "esp": {
+    "build": "PASS",
+    "project_version": "HOLD01-20261101",
+    "web_assets": 13,
+    "bytes": 1682928,
+    "sha256": "5e7b5ce1b434c6b730aa9f199ebda232629f8ccb0d43689648d45d69a7521a10"
+  },
+  "android": {
+    "build": "PASS",
+    "version_name": "1.33-candidate",
+    "version_code": 133,
+    "assets": 17,
+    "bytes": 526526,
+    "sha256": "39eced758b7667833d03dd03cfb061e88cd94f7cfe7b235288f09c397f1feefd",
+    "signing": "new local development key"
+  },
+  "tests": {
+    "quick_iverilog": "PASS",
+    "integration_compile_iverilog": "PASS",
+    "full_modelsim": "PASS",
+    "model_sim_version": "SE-64 10.7",
+    "frames": 63641,
+    "max_render_cycles": 857,
+    "i2s_samples": 9600,
+    "i2s_target_peaks": 256,
+    "recording_samples_compared": 1007,
+    "summary": [
+      "# C_U1_FULL_RESULT: PASS checks=102345544 ticks=63641 slots=127281 max_render=857 recorded=1007"
+    ],
+    "report": "build/tests/all-verification.json"
+  },
+  "packaging": {
+    "markdown_links": "PASS",
+    "required_source_files_not_ignored": "PASS",
+    "generated_files_and_signing_keys_ignored": "PASS"
+  },
+  "license": "pending",
+  "uploaded_to_github": false,
+  "hardware_programmed": false,
+  "apk_installed": false
+}
